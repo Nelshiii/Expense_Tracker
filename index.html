@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Expense Tracker</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+<body>
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div
+                class="brand-icon"
+                data-currency-symbol
+            >
+                ₱
+            </div>
+
+            <div>
+                <h2>Expense Tracker</h2>
+                <span>Manage your money</span>
+            </div>
+
+        </div>
+
+
+        <nav class="navigation">
+
+            <button
+                class="nav-item active"
+                data-page="dashboard"
+            >
+                <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10.8 12 3l9 7.8v9.2a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>
+                Dashboard
+            </button>
+
+
+            <button
+                class="nav-item"
+                data-page="transactions"
+            >
+                <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7h13M7 7l3-3M7 7l3 3M17 17H4m13 0-3-3m3 3-3 3"/></svg></span>
+                Transactions
+            </button>
+
+
+            <button
+                class="nav-item"
+                data-page="budgets"
+            >
+                <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h5"/></svg></span>
+                Budgets
+            </button>
+
+
+            <button
+                class="nav-item"
+                data-page="reports"
+            >
+                <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19V10M12 19V5M19 19v-7"/></svg></span>
+                Reports
+            </button>
+
+
+            <!-- SETTINGS -->
+
+            <button
+                class="nav-item"
+                data-page="settings"
+            >
+                <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z"/><path d="m19.4 15 .1.1a1.8 1.8 0 0 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .8v.2a1.8 1.8 0 0 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.8l-.1.1a1.8 1.8 0 1 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.8-3h-.2a1.8 1.8 0 0 1 0-3.6h.2a1.8 1.8 0 0 0 .8-3l-.1-.1a1.8 1.8 0 1 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.8v-.2a1.8 1.8 0 0 1 3.6 0v.2a1.8 1.8 0 0 0 3 .8l.1-.1a1.8 1.8 0 1 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .8 3h.2a1.8 1.8 0 0 1 0 3.6h-.2a1.8 1.8 0 0 0-.8 3Z"/></svg></span>
+                Settings
+            </button>
+
+        </nav>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- =================================================
+             TOP BAR
+        ================================================== -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h1 id="pageTitle">
+                    Dashboard
+                </h1>
+
+                <p id="pageSubtitle">
+                    Here's your financial overview.
+                </p>
+
+            </div>
+
+
+            <div class="topbar-actions">
+
+                <!-- DARK MODE -->
+
+                <button
+                    id="themeToggle"
+                    class="icon-button"
+                    title="Toggle dark mode"
+                    aria-label="Toggle dark mode"
+                >
+                    <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.2A8.5 8.5 0 0 1 8.8 4 8.5 8.5 0 1 0 20 15.2Z"/></svg>
+                </button>
+
+
+                <!-- ADD TRANSACTION -->
+
+                <button
+                    id="dashboardAddTransaction"
+                    class="primary-button"
+                >
+                    + Add Transaction
+                </button>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             DASHBOARD PAGE
+        ================================================== -->
+
+        <section
+            id="dashboardPage"
+            class="page active"
+        >
+
+
+            <!-- SUMMARY CARDS -->
+
+            <div class="summary-grid">
+
+
+                <div class="summary-card balance-card">
+
+                    <div
+                        class="summary-icon"
+                        data-currency-symbol
+                    >
+                        ₱
+                    </div>
+
+                    <div>
+
+                        <span>Total Balance</span>
+
+                        <h2 id="totalBalance">
+                            ₱0.00
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="summary-card income-card">
+
+                    <div class="summary-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></div>
+
+                    <div>
+
+                        <span>Total Income</span>
+
+                        <h2 id="totalIncome">
+                            ₱0.00
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="summary-card expense-card">
+
+                    <div class="summary-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></div>
+
+                    <div>
+
+                        <span>Total Expenses</span>
+
+                        <h2 id="totalExpenses">
+                            ₱0.00
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="summary-card savings-card">
+
+                    <div class="summary-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H19a1 1 0 0 1 1 1v3H7a3 3 0 0 0 0 6h13v2a1 1 0 0 1-1 1H6.5A2.5 2.5 0 0 1 4 15.5z"/><path d="M7 9h13v6H7a3 3 0 0 1 0-6Z"/><path d="M16.5 12h.01"/></svg></div>
+
+                    <div>
+
+                        <span>Savings</span>
+
+                        <h2 id="totalSavings">
+                            ₱0.00
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- DASHBOARD GRID -->
+
+            <div class="dashboard-grid">
+
+
+                <!-- BUDGET -->
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h3>
+                                Monthly Budget
+                            </h3>
+
+                            <p>
+                                Track your spending
+                            </p>
+
+                        </div>
+
+
+                        <button
+                            id="editOverallBudget"
+                            class="small-button"
+                        >
+                            Edit
+                        </button>
+
+                    </div>
+
+
+                    <div class="budget-number-row">
+
+                        <div>
+
+                            <span>Spent</span>
+
+                            <strong id="dashboardBudgetSpent">
+                                ₱0.00
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>Budget</span>
+
+                            <strong id="dashboardBudgetTotal">
+                                ₱0.00
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="progress-track">
+
+                        <div
+                            id="dashboardBudgetProgress"
+                            class="progress-bar"
+                            style="width: 0%"
+                        ></div>
+
+                    </div>
+
+
+                    <div class="budget-footer">
+
+                        <span id="dashboardBudgetPercent">
+                            0% used
+                        </span>
+
+                        <span id="dashboardBudgetRemaining">
+                            ₱0.00 remaining
+                        </span>
+
+                    </div>
+
+
+                    <!-- INLINE BUDGET EDITOR -->
+
+                    <div
+                        id="overallBudgetEditor"
+                        class="inline-editor"
+                    >
+
+                        <label for="overallBudgetInput">
+                            Monthly Budget
+                        </label>
+
+                        <div class="money-input">
+
+                            <span data-currency-symbol>₱</span>
+
+                            <input
+                                type="number"
+                                id="overallBudgetInput"
+                                min="0"
+                                step="0.01"
+                                placeholder="Enter budget"
+                            >
+
+                        </div>
+
+
+                        <div class="editor-buttons">
+
+                            <button
+                                id="cancelOverallBudget"
+                                class="secondary-button"
+                            >
+                                Cancel
+                            </button>
+
+                            <button
+                                id="saveOverallBudget"
+                                class="primary-button"
+                            >
+                                Save
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- SPENDING OVERVIEW -->
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h3>
+                                Spending Overview
+                            </h3>
+
+                            <p>
+                                See how your expenses are distributed
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div id="spendingOverview">
+
+                        <div class="empty-state">
+
+                            <strong>
+                                No expenses yet
+                            </strong>
+
+                            Add a transaction to see your spending overview.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- RECENT TRANSACTIONS -->
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+                            Recent Transactions
+                        </h3>
+
+                        <p>
+                            Your latest financial activity
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        class="small-button"
+                        data-page-link="transactions"
+                    >
+                        View All
+                    </button>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Description</th>
+                                <th>Category</th>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="recentTransactions">
+
+                            <tr>
+
+                                <td
+                                    colspan="5"
+                                    class="empty-state"
+                                >
+                                    No transactions yet.
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             TRANSACTIONS PAGE
+        ================================================== -->
+
+        <section
+            id="transactionsPage"
+            class="page"
+        >
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+                            Transactions
+                        </h3>
+
+                        <p>
+                            Manage your income and expenses.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="filters">
+
+                    <input
+                        type="search"
+                        id="transactionSearch"
+                        placeholder="Search transactions..."
+                    >
+
+
+                    <select id="transactionTypeFilter">
+
+                        <option value="all">
+                            All Types
+                        </option>
+
+                        <option value="income">
+                            Income
+                        </option>
+
+                        <option value="expense">
+                            Expense
+                        </option>
+
+                    </select>
+
+
+                    <select id="transactionCategoryFilter">
+
+                        <option value="all">
+                            All Categories
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Description</th>
+                                <th>Category</th>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Action</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="transactionsTable">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             BUDGET PAGE
+        ================================================== -->
+
+        <section
+            id="budgetsPage"
+            class="page"
+        >
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+                            Overall Budget
+                        </h3>
+
+                        <p>
+                            Set your monthly spending limit.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        class="small-button"
+                        id="addCategoryBudget"
+                    >
+                        + Category Budget
+                    </button>
+
+                </div>
+
+
+                <div class="budget-summary">
+
+                    <div>
+
+                        <span>Total Budget</span>
+
+                        <strong id="budgetTotal">
+                            ₱0.00
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>Spent</span>
+
+                        <strong id="budgetSpent">
+                            ₱0.00
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>Remaining</span>
+
+                        <strong id="budgetRemaining">
+                            ₱0.00
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>Used</span>
+
+                        <strong id="budgetPercent">
+                            0% used
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="progress-track large">
+
+                    <div
+                        id="budgetProgress"
+                        class="progress-bar"
+                        style="width: 0%"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h3>
+                        Category Budgets
+                    </h3>
+
+                    <p>
+                        Set limits for individual categories.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="categoryBudgetGrid"
+                class="category-budget-grid"
+            >
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             REPORTS PAGE
+        ================================================== -->
+
+        <section
+            id="reportsPage"
+            class="page"
+        >
+
+            <div class="summary-grid">
+
+
+                <div class="summary-card">
+
+                    <span>
+                        Transactions
+                    </span>
+
+                    <h2 id="reportTransactions">
+                        0
+                    </h2>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <span>
+                        Average Expense
+                    </span>
+
+                    <h2 id="reportAverageExpense">
+                        ₱0.00
+                    </h2>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <span>
+                        Highest Expense
+                    </span>
+
+                    <h2 id="reportHighestExpense">
+                        ₱0.00
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+                            Financial Summary
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="report-summary">
+
+                    <div>
+
+                        <span>
+                            Starting Balance
+                        </span>
+
+                        <strong id="reportStartingBalance">
+                            ₱0.00
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Income
+                        </span>
+
+                        <strong id="reportIncome">
+                            ₱0.00
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Expenses
+                        </span>
+
+                        <strong id="reportExpenses">
+                            ₱0.00
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Current Balance
+                        </span>
+
+                        <strong id="reportBalance">
+                            ₱0.00
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+                            Expenses by Category
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <div id="reportCategories">
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             SETTINGS PAGE
+        ================================================== -->
+
+        <section
+            id="settingsPage"
+            class="page"
+        >
+
+
+            <!-- ACCOUNT BALANCE -->
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+                            Account Balance
+                        </h3>
+
+                        <p>
+                            Set the money you had before tracking transactions.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="settings-form">
+
+                    <label for="startingBalanceInput">
+                        Starting Balance
+                    </label>
+
+
+                    <div class="money-input">
+
+                        <span data-currency-symbol>₱</span>
+
+                        <input
+                            type="number"
+                            id="startingBalanceInput"
+                            min="0"
+                            step="0.01"
+                            placeholder="0"
+                        >
+
+                    </div>
+
+
+                    <button
+                        id="saveStartingBalance"
+                        class="primary-button"
+                    >
+                        Save Starting Balance
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+
+
+
+            <!-- DANGER ZONE -->
+
+            <div class="card danger-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+                            Clear Data
+                        </h3>
+
+                        <p>
+                            Permanently remove all saved transactions and budgets.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    id="clearDataButton"
+                    class="danger-button"
+                >
+                    Clear All Data
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =====================================================
+         ADD TRANSACTION MODAL
+    ====================================================== -->
+
+    <div
+        id="transactionModal"
+        class="modal"
+    >
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h2>
+                        Add Transaction
+                    </h2>
+
+                    <p>
+                        Record income or an expense.
+                    </p>
+
+                </div>
+
+
+                <button
+                    id="closeTransactionModal"
+                    class="modal-close"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <form id="transactionForm">
+
+
+                <div class="transaction-type">
+
+                    <label>
+
+                        <input
+                            type="radio"
+                            name="transactionType"
+                            value="expense"
+                            checked
+                        >
+
+                        Expense
+
+                    </label>
+
+
+                    <label>
+
+                        <input
+                            type="radio"
+                            name="transactionType"
+                            value="income"
+                        >
+
+                        Income
+
+                    </label>
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <label for="transactionDescription">
+                        Description
+                    </label>
+
+                    <input
+                        type="text"
+                        id="transactionDescription"
+                        placeholder="e.g. Cologne"
+                        required
+                    >
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <label for="transactionAmount">
+                        Amount
+                    </label>
+
+                    <div class="money-input">
+
+                        <span data-currency-symbol>₱</span>
+
+                        <input
+                            type="number"
+                            id="transactionAmount"
+                            min="0"
+                            step="0.01"
+                            placeholder="319"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <label for="transactionCategory">
+                        Category
+                    </label>
+
+                    <select id="transactionCategory">
+
+                        <option value="Food">
+                            Food
+                        </option>
+
+                        <option value="Transportation">
+                            Transportation
+                        </option>
+
+                        <option value="Shopping">
+                            Shopping
+                        </option>
+
+                        <option value="Bills">
+                            Bills
+                        </option>
+
+                        <option value="Entertainment">
+                            Entertainment
+                        </option>
+
+                        <option value="Health">
+                            Health
+                        </option>
+
+                        <option value="Education">
+                            Education
+                        </option>
+
+                        <option value="Salary">
+                            Salary
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <label for="transactionDate">
+                        Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="transactionDate"
+                        required
+                    >
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <label for="transactionNotes">
+                        Notes
+                    </label>
+
+                    <textarea
+                        id="transactionNotes"
+                        rows="3"
+                        placeholder="Optional notes"
+                    ></textarea>
+
+                </div>
+
+
+
+                <div class="modal-buttons">
+
+                    <button
+                        type="button"
+                        id="cancelTransaction"
+                        class="secondary-button"
+                    >
+                        Cancel
+                    </button>
+
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                    >
+                        Save Transaction
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         CATEGORY BUDGET MODAL
+    ====================================================== -->
+
+    <div
+        id="categoryBudgetModal"
+        class="modal"
+    >
+
+        <div class="modal-content small-modal">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h2>
+                        Category Budget
+                    </h2>
+
+                    <p>
+                        Create a spending limit.
+                    </p>
+
+                </div>
+
+
+                <button
+                    id="closeCategoryBudgetModal"
+                    class="modal-close"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <form id="categoryBudgetForm">
+
+
+                <div class="form-group">
+
+                    <label for="categoryBudgetCategory">
+                        Category
+                    </label>
+
+                    <select id="categoryBudgetCategory">
+
+                        <option value="Food">
+                            Food
+                        </option>
+
+                        <option value="Transportation">
+                            Transportation
+                        </option>
+
+                        <option value="Shopping">
+                            Shopping
+                        </option>
+
+                        <option value="Bills">
+                            Bills
+                        </option>
+
+                        <option value="Entertainment">
+                            Entertainment
+                        </option>
+
+                        <option value="Health">
+                            Health
+                        </option>
+
+                        <option value="Education">
+                            Education
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <label for="categoryBudgetAmount">
+                        Budget Amount
+                    </label>
+
+                    <div class="money-input">
+
+                        <span data-currency-symbol>₱</span>
+
+                        <input
+                            type="number"
+                            id="categoryBudgetAmount"
+                            min="0"
+                            step="0.01"
+                            placeholder="500"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="modal-buttons">
+
+                    <button
+                        type="button"
+                        id="cancelCategoryBudget"
+                        class="secondary-button"
+                    >
+                        Cancel
+                    </button>
+
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                    >
+                        Save Budget
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
