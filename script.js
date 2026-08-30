@@ -67,6 +67,47 @@ function saveTransactions(){localStorage.setItem(STORAGE_KEYS.transactions, JSON
 function saveStartingBalance(){localStorage.setItem(STORAGE_KEYS.startingBalance, String(startingBalance));}
 function saveMonthlyBudget(){localStorage.setItem(STORAGE_KEYS.monthlyBudget, String(monthlyBudget));}
 function saveCategoryBudgets(){localStorage.setItem(STORAGE_KEYS.categoryBudgets, JSON.stringify(categoryBudgets));}
+/* Money input helpers — display commas while keeping numeric calculations unchanged */
+function parseMoney(value){
+  const cleaned=String(value??"").replace(/,/g,"").trim();
+  return Number(cleaned);
+}
+function formatMoneyInputValue(value){
+  let raw=String(value??"").replace(/,/g,"").replace(/[^0-9.]/g,"");
+  if(raw==="") return "";
+  const firstDot=raw.indexOf(".");
+  if(firstDot!==-1){
+    raw=raw.slice(0,firstDot)+"."+raw.slice(firstDot+1).replace(/\./g,"");
+  }
+  let [whole,decimal]=raw.split(".");
+  whole=whole.replace(/^0+(?=\d)/,"");
+  whole=whole.replace(/\B(?=(\d{3})+(?!\d))/g,",");
+  return decimal!==undefined ? `${whole}.${decimal}` : whole;
+}
+function setupMoneyInput(id){
+  const input=document.getElementById(id);
+  if(!input) return;
+  input.addEventListener("input",()=>{
+    const start=input.selectionStart;
+    const before=input.value;
+    const unformattedBefore=before.slice(0,start).replace(/,/g,"");
+    input.value=formatMoneyInputValue(before);
+    const target=unformattedBefore.length;
+    let count=0;
+    for(let i=0;i<input.value.length;i++){
+      if(input.value[i]!==",") count++;
+      if(count>=target){ input.setSelectionRange(i+1,i+1); break; }
+    }
+  });
+  input.addEventListener("blur",()=>{
+    if(input.value.trim()!=="") input.value=formatMoneyInputValue(input.value);
+  });
+}
+setupMoneyInput("transactionAmount");
+setupMoneyInput("overallBudgetInput");
+setupMoneyInput("categoryBudgetAmount");
+setupMoneyInput("startingBalanceInput");
+
 
 /* Financial calculations — intentionally consistent across dashboard, budgets and reports. */
 function getTotalIncome(){return transactions.filter(t=>t.type==="income").reduce((sum,t)=>sum+Number(t.amount||0),0);}
@@ -226,7 +267,7 @@ document.getElementById("transactionForm")?.addEventListener("submit",e=>{
   e.preventDefault();
   const type=document.querySelector('input[name="transactionType"]:checked')?.value||"expense";
   const description=document.getElementById("transactionDescription")?.value.trim()||"";
-  const amount=Number(document.getElementById("transactionAmount")?.value);
+  const amount=parseMoney(document.getElementById("transactionAmount")?.value);
   const category=document.getElementById("transactionCategory")?.value||"Other";
   const date=document.getElementById("transactionDate")?.value||"";
   const notes=document.getElementById("transactionNotes")?.value.trim()||"";
@@ -237,10 +278,10 @@ document.getElementById("transactionForm")?.addEventListener("submit",e=>{
 
 /* Overall budget */
 const overallBudgetEditor=document.getElementById("overallBudgetEditor");
-document.getElementById("editOverallBudget")?.addEventListener("click",()=>{const input=document.getElementById("overallBudgetInput");if(input)input.value=monthlyBudget||"";overallBudgetEditor?.classList.add("show");input?.focus();});
+document.getElementById("editOverallBudget")?.addEventListener("click",()=>{const input=document.getElementById("overallBudgetInput");if(input)input.value=formatMoneyInputValue(monthlyBudget||"");overallBudgetEditor?.classList.add("show");input?.focus();});
 document.getElementById("cancelOverallBudget")?.addEventListener("click",()=>overallBudgetEditor?.classList.remove("show"));
 document.getElementById("saveOverallBudget")?.addEventListener("click",()=>{
-  const raw=document.getElementById("overallBudgetInput")?.value.trim()||""; const amount=Number(raw);
+  const raw=document.getElementById("overallBudgetInput")?.value.trim()||""; const amount=parseMoney(raw);
   if(raw===""||!Number.isFinite(amount)||amount<0){alert("Please enter a valid budget amount.");return;}
   monthlyBudget=amount; saveMonthlyBudget(); overallBudgetEditor?.classList.remove("show"); updateAll();
 });
@@ -253,7 +294,7 @@ document.getElementById("closeCategoryBudgetModal")?.addEventListener("click",cl
 document.getElementById("cancelCategoryBudget")?.addEventListener("click",closeCategoryBudgetModal);
 categoryBudgetModal?.addEventListener("click",e=>{if(e.target===categoryBudgetModal)closeCategoryBudgetModal();});
 document.getElementById("categoryBudgetForm")?.addEventListener("submit",e=>{
-  e.preventDefault(); const category=document.getElementById("categoryBudgetCategory")?.value||""; const amount=Number(document.getElementById("categoryBudgetAmount")?.value);
+  e.preventDefault(); const category=document.getElementById("categoryBudgetCategory")?.value||""; const amount=parseMoney(document.getElementById("categoryBudgetAmount")?.value);
   if(!category||!Number.isFinite(amount)||amount<=0){alert("Please enter a valid budget amount.");return;}
   categoryBudgets[category]=amount; saveCategoryBudgets(); e.target.reset(); closeCategoryBudgetModal(); updateBudgetPage();
 });
@@ -301,9 +342,9 @@ function renderReportCategories(){
 }
 
 /* Settings / theme */
-function loadSettings(){const input=document.getElementById("startingBalanceInput");if(input)input.value=startingBalance||"";}
+function loadSettings(){const input=document.getElementById("startingBalanceInput");if(input)input.value=formatMoneyInputValue(startingBalance||"");}
 document.getElementById("saveStartingBalance")?.addEventListener("click",()=>{
-  const raw=document.getElementById("startingBalanceInput")?.value.trim()||"", amount=Number(raw);
+  const raw=document.getElementById("startingBalanceInput")?.value.trim()||"", amount=parseMoney(raw);
   if(raw===""||!Number.isFinite(amount)||amount<0){alert("Please enter a valid starting balance.");return;}
   startingBalance=amount;saveStartingBalance();updateAll();alert("Starting balance saved successfully.");
 });
@@ -314,7 +355,14 @@ function updateThemeIcon(){
   btn.title=dark?"Switch to light mode":"Switch to dark mode";btn.setAttribute("aria-label",btn.title);
 }
 function loadDarkMode(){const enabled=localStorage.getItem(STORAGE_KEYS.darkMode)==="true";document.body.classList.toggle("dark",enabled);updateThemeIcon();}
-document.getElementById("themeToggle")?.addEventListener("click",()=>{const enabled=!document.body.classList.contains("dark");document.body.classList.toggle("dark",enabled);localStorage.setItem(STORAGE_KEYS.darkMode,String(enabled));updateThemeIcon();});
+document.getElementById("themeToggle")?.addEventListener("click",()=>{
+  const enabled=!document.body.classList.contains("dark");
+  document.body.classList.add("theme-switching");
+  document.body.classList.toggle("dark",enabled);
+  localStorage.setItem(STORAGE_KEYS.darkMode,String(enabled));
+  updateThemeIcon();
+  setTimeout(()=>document.body.classList.remove("theme-switching"),450);
+});
 
 document.getElementById("clearDataButton")?.addEventListener("click",()=>{
   if(!confirm("Are you sure you want to clear all transactions, budgets, and account data?"))return;
