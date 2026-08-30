@@ -66,3 +66,109 @@ body.dark{--background:#12151d;--card:#1c202b;--text:#f0f2f8;--muted:#9da6ba;--b
 @media(max-width:800px){.sidebar{width:76px;padding:20px 10px}.brand{justify-content:center}.brand>div:last-child{display:none}.nav-item{justify-content:center;font-size:0;padding-left:10px;padding-right:10px}.nav-item>span:first-child{font-size:18px}.sidebar-add{font-size:0}.sidebar-add::after{content:"+";font-size:20px}.main-content{margin-left:76px;padding:25px 20px 40px}.dashboard-grid{grid-template-columns:1fr}.category-budget-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.topbar{align-items:flex-start}.topbar h1{font-size:23px}.topbar-actions .primary-button{font-size:0;padding:11px 14px}.topbar-actions .primary-button::before{content:"+";font-size:18px}.summary-grid{grid-template-columns:1fr}.filters{grid-template-columns:1fr}.budget-summary,.report-summary{grid-template-columns:1fr}#spendingOverview{flex-direction:column;padding:20px 0}.spending-chart{width:160px;height:160px;flex-basis:160px}.chart-center{width:100px;height:100px}.card{padding:18px}.modal-content{padding:20px}.transaction-type{grid-template-columns:1fr}.topbar-actions{gap:7px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+
+/* =========================================================
+   FINAL VISUAL POLISH
+   Visual-only enhancements; no layout IDs or functionality changed.
+========================================================= */
+
+body, .sidebar, .main-content, .card, .summary-card, .icon-button,
+.primary-button, .secondary-button, .small-button, .danger-button,
+.category-budget-card, .budget-summary > div, .report-summary > div,
+input, select, textarea, thead, td, th, .modal-content,
+.transaction-type label {
+  transition: background-color .35s ease, color .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
+
+.main-content {
+  animation: pageFadeIn .35s ease both;
+}
+
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.summary-card {
+  border-color: rgba(225,229,238,.95);
+  box-shadow: 0 7px 22px rgba(24,32,52,.045);
+}
+
+.summary-card:hover {
+  box-shadow: 0 14px 30px rgba(24,32,52,.075);
+}
+
+.card {
+  box-shadow: 0 7px 22px rgba(24,32,52,.045);
+}
+
+.card-header h3, .section-heading h3 {
+  letter-spacing: -.25px;
+}
+
+input, select, textarea {
+  min-height: 43px;
+}
+
+input[type="search"] {
+  padding-left: 15px;
+}
+
+.progress-bar {
+  box-shadow: 0 2px 8px rgba(99,91,255,.14);
+}
+
+.modal {
+  animation: overlayIn .2s ease both;
+}
+
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.theme-switching::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(99,91,255,.07);
+  pointer-events: none;
+  z-index: 9999;
+  animation: themeFlash .45s ease forwards;
+}
+
+@keyframes themeFlash {
+  0% { opacity: 0; }
+  35% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+#themeToggle {
+  overflow: hidden;
+}
+
+#themeToggle .theme-icon {
+  transition: transform .45s cubic-bezier(.4,0,.2,1), opacity .2s ease;
+}
+
+body.dark #themeToggle .theme-icon {
+  transform: rotate(180deg);
+}
+
+#themeToggle:active {
+  transform: scale(.93);
+}
+
+@media (max-width: 600px) {
+  .summary-card { min-height: 112px; }
+  .topbar-actions .icon-button { width: 40px; height: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
